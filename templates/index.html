@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<h1 class="mb-4">Panel general</h1>
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card text-bg-primary">
+      <div class="card-body">
+        <h6 class="card-title">Pacientes registrados</h6>
+        <p class="display-6">{{ total_pacientes }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-success">
+      <div class="card-body">
+        <h6 class="card-title">Médicos</h6>
+        <p class="display-6">{{ total_medicos }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-info">
+      <div class="card-body">
+        <h6 class="card-title">Citas totales</h6>
+        <p class="display-6">{{ total_citas }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-warning">
+      <div class="card-body">
+        <h6 class="card-title">Citas pendientes</h6>
+        <p class="display-6">{{ citas_pendientes }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-5">
+  <h5>Accesos rápidos</h5>
+  <a href="{{ url_for('registrar_paciente') }}" class="btn btn-outline-primary me-2">Registrar paciente</a>
+  <a href="{{ url_for('reservar_cita') }}" class="btn btn-outline-primary me-2">Reservar cita</a>
+  <a href="{{ url_for('listar_citas') }}" class="btn btn-outline-primary me-2">Ver citas</a>
+  <a href="{{ url_for('vista_consultas') }}" class="btn btn-outline-secondary">Ver todas las consultas del proyecto</a>
+</div>
+{% endblock %}

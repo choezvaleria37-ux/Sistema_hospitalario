@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Consultas del proyecto{% endblock %}
+{% block content %}
+<h1 class="mb-4">Consultas, agregaciones y detección de conflictos</h1>
+
+<h4>Total de pacientes registrados (consulta básica)</h4>
+<p class="fs-4">{{ total_pacientes }}</p>
+
+<hr>
+<h4>Pacientes con síntoma "fiebre" (consulta avanzada)</h4>
+<ul class="list-group mb-4">
+  {% for p in pacientes_con_fiebre %}
+    <li class="list-group-item">{{ p.nombre }} — {{ p.cedula }}</li>
+  {% else %}
+    <li class="list-group-item text-muted">Sin resultados.</li>
+  {% endfor %}
+</ul>
+
+<hr>
+<h4>Citas canceladas (consulta avanzada)</h4>
+<ul class="list-group mb-4">
+  {% for c in citas_canceladas %}
+    <li class="list-group-item">{{ c.motivo }} — {{ c.fecha_hora.strftime('%d/%m/%Y %H:%M') }}</li>
+  {% else %}
+    <li class="list-group-item text-muted">Sin resultados.</li>
+  {% endfor %}
+</ul>
+
+<hr>
+<h4>Pacientes con más citas completadas (consulta avanzada)</h4>
+<ul class="list-group mb-4">
+  {% for p in pacientes_frecuentes %}
+    <li class="list-group-item">{{ p.nombre }} — {{ p.total_completadas }} citas completadas</li>
+  {% else %}
+    <li class="list-group-item text-muted">Sin resultados.</li>
+  {% endfor %}
+</ul>
+
+<hr>
+<h4>Conflictos de horario detectados (consulta avanzada)</h4>
+<ul class="list-group mb-4">
+  {% for c in conflictos %}
+    <li class="list-group-item list-group-item-danger">
+      {{ c.medico }} tiene {{ c.total_citas_en_conflicto }} citas el {{ c.fecha_hora.strftime('%d/%m/%Y %H:%M') }}
+    </li>
+  {% else %}
+    <li class="list-group-item text-muted">No se detectaron conflictos.</li>
+  {% endfor %}
+</ul>
+
+<hr>
+<h4>Pipeline 1: Ocupación por especialidad</h4>
+<table class="table table-sm table-bordered mb-4">
+  <thead><tr><th>Especialidad</th><th>Citas completadas</th><th>Ingresos</th></tr></thead>
+  <tbody>
+    {% for r in ocupacion %}
+      <tr><td>{{ r.especialidad }}</td><td>{{ r.total_citas_completadas }}</td><td>${{ "%.2f"|format(r.ingresos_totales) }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h4>Pipeline 2: Distribución de pacientes por rango de edad</h4>
+<table class="table table-sm table-bordered mb-4">
+  <thead><tr><th>Rango (edad inicial)</th><th>Total pacientes</th><th>Nombres</th></tr></thead>
+  <tbody>
+    {% for r in distribucion_edad %}
+      <tr><td>{{ r._id }}</td><td>{{ r.total_pacientes }}</td><td>{{ r.nombres|join(", ") }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h4>Pipeline 3 (extra): Especialidad más solicitada por síntoma</h4>
+<table class="table table-sm table-bordered mb-4">
+  <thead><tr><th>Síntoma</th><th>Especialidad</th><th>Total</th></tr></thead>
+  <tbody>
+    {% for r in especialidad_por_sintoma %}
+      <tr><td>{{ r.sintoma }}</td><td>{{ r.especialidad }}</td><td>{{ r.total }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

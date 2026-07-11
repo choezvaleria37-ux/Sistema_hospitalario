@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Citas{% endblock %}
+{% block content %}
+<h1 class="mb-4">Listado de citas</h1>
+<table class="table table-striped align-middle">
+  <thead>
+    <tr>
+      <th>Paciente</th>
+      <th>Médico</th>
+      <th>Especialidad</th>
+      <th>Fecha y hora</th>
+      <th>Motivo</th>
+      <th>Estado</th>
+      <th>Actualizar</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in citas %}
+    <tr>
+      <td>{{ c.paciente.nombre }}</td>
+      <td>{{ c.medico.nombre }}</td>
+      <td>{{ c.medico.especialidad }}</td>
+      <td>{{ c.fecha_hora.strftime('%d/%m/%Y %H:%M') }}</td>
+      <td>{{ c.motivo }}</td>
+      <td>
+        <span class="badge
+          {% if c.estado == 'pendiente' %}bg-warning
+          {% elif c.estado == 'completada' %}bg-success
+          {% else %}bg-danger{% endif %}">
+          {{ c.estado }}
+        </span>
+      </td>
+      <td>
+        <form method="POST" action="{{ url_for('actualizar_estado_cita', cita_id=c._id) }}" class="d-flex gap-2">
+          <select name="estado" class="form-select form-select-sm">
+            <option value="pendiente" {% if c.estado == 'pendiente' %}selected{% endif %}>Pendiente</option>
+            <option value="completada" {% if c.estado == 'completada' %}selected{% endif %}>Completada</option>
+            <option value="cancelada" {% if c.estado == 'cancelada' %}selected{% endif %}>Cancelada</option>
+          </select>
+          <button type="submit" class="btn btn-sm btn-outline-primary">Guardar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
