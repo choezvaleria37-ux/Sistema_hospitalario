@@ -1,6 +1,6 @@
 .env
+.env.txt
 __pycache__/
 *.pyc
 venv/
 .vscode/
-.en.txt
